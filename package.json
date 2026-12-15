@@ -1,0 +1,12 @@
+{
+  "name": "loremar-web",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Apartamentos Loremar — Playwright E2E, SEO & accessibility test suite for the zero-build static site",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

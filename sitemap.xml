@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Home Page -->
   <url>
     <loc>https://www.loremar-mallorca.es/</loc>
     <lastmod>2026-12-15</lastmod>
@@ -40,5 +41,173 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/?lang=en" />
     <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/?lang=es" />
     <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/?lang=de" />
+  </url>
+
+  <!-- Loremar 1 (VT/586) -->
+  <url>
+    <loc>https://www.loremar-mallorca.es/loremar-1.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loremar-mallorca.es/loremar-1.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/loremar-1.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/loremar-1.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/loremar-1.html?lang=de" />
+  </url>
+  <url>
+    <loc>https://www.loremar-mallorca.es/loremar-1.html?lang=en</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loremar-mallorca.es/loremar-1.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/loremar-1.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/loremar-1.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/loremar-1.html?lang=de" />
+  </url>
+  <url>
+    <loc>https://www.loremar-mallorca.es/loremar-1.html?lang=es</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loremar-mallorca.es/loremar-1.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/loremar-1.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/loremar-1.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/loremar-1.html?lang=de" />
+  </url>
+  <url>
+    <loc>https://www.loremar-mallorca.es/loremar-1.html?lang=de</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loremar-mallorca.es/loremar-1.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/loremar-1.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/loremar-1.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/loremar-1.html?lang=de" />
+  </url>
+
+  <!-- Loremar 2 (VT/410) -->
+  <url>
+    <loc>https://www.loremar-mallorca.es/loremar-2.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loremar-mallorca.es/loremar-2.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/loremar-2.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/loremar-2.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/loremar-2.html?lang=de" />
+  </url>
+  <url>
+    <loc>https://www.loremar-mallorca.es/loremar-2.html?lang=en</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loremar-mallorca.es/loremar-2.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/loremar-2.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/loremar-2.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/loremar-2.html?lang=de" />
+  </url>
+  <url>
+    <loc>https://www.loremar-mallorca.es/loremar-2.html?lang=es</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loremar-mallorca.es/loremar-2.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/loremar-2.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/loremar-2.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/loremar-2.html?lang=de" />
+  </url>
+  <url>
+    <loc>https://www.loremar-mallorca.es/loremar-2.html?lang=de</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loremar-mallorca.es/loremar-2.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/loremar-2.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/loremar-2.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/loremar-2.html?lang=de" />
+  </url>
+
+  <!-- Loremar 3 (VT/585) -->
+  <url>
+    <loc>https://www.loremar-mallorca.es/loremar-3.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loremar-mallorca.es/loremar-3.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/loremar-3.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/loremar-3.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/loremar-3.html?lang=de" />
+  </url>
+  <url>
+    <loc>https://www.loremar-mallorca.es/loremar-3.html?lang=en</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loremar-mallorca.es/loremar-3.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/loremar-3.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/loremar-3.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/loremar-3.html?lang=de" />
+  </url>
+  <url>
+    <loc>https://www.loremar-mallorca.es/loremar-3.html?lang=es</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loremar-mallorca.es/loremar-3.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/loremar-3.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/loremar-3.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/loremar-3.html?lang=de" />
+  </url>
+  <url>
+    <loc>https://www.loremar-mallorca.es/loremar-3.html?lang=de</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loremar-mallorca.es/loremar-3.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/loremar-3.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/loremar-3.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/loremar-3.html?lang=de" />
+  </url>
+
+  <!-- Printable Guest Guide & Brochure -->
+  <url>
+    <loc>https://www.loremar-mallorca.es/guia-loremar.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loremar-mallorca.es/guia-loremar.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/guia-loremar.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/guia-loremar.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/guia-loremar.html?lang=de" />
+  </url>
+  <url>
+    <loc>https://www.loremar-mallorca.es/guia-loremar.html?lang=en</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loremar-mallorca.es/guia-loremar.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/guia-loremar.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/guia-loremar.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/guia-loremar.html?lang=de" />
+  </url>
+  <url>
+    <loc>https://www.loremar-mallorca.es/guia-loremar.html?lang=es</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loremar-mallorca.es/guia-loremar.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/guia-loremar.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/guia-loremar.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/guia-loremar.html?lang=de" />
+  </url>
+  <url>
+    <loc>https://www.loremar-mallorca.es/guia-loremar.html?lang=de</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.loremar-mallorca.es/guia-loremar.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.loremar-mallorca.es/guia-loremar.html?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.loremar-mallorca.es/guia-loremar.html?lang=es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.loremar-mallorca.es/guia-loremar.html?lang=de" />
   </url>
 </urlset>

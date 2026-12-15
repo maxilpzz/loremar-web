@@ -10,6 +10,8 @@
     return;
   }
 
+  var V2 = global.LOREMAR_V2 || null;
+
   var CONTACT = DATA.CONTACT;
   var SEASON = DATA.SEASON;
   var RATES = DATA.RATES;
@@ -19,6 +21,9 @@
   var COPY = DATA.COPY;
   var SUPPORTED_LANGS = DATA.SUPPORTED_LANGS || ["en", "de", "es"];
   var DEFAULT_LANG = DATA.DEFAULT_LANG || "en";
+
+  var LEAFLET_CSS_URL = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+  var LEAFLET_JS_URL = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
 
   /* Curated thumbnail indices per apartment (diverse rooms: beds, kitchen, balcony) */
   var APT_THUMB_INDICES = {
@@ -40,7 +45,11 @@
       decChildren: "Decrease children",
       incChildren: "Increase children",
       mapAlt: "Illustrated coastal map of Portocolom showing Apartamentos Loremar, Cala Marçal, Cala Sa Nau, s'Arenal and the lighthouse",
-      stillAlt: "Sunlit Mallorcan limestone balcony with fresh figs, olive branch, linen table and turquoise Mediterranean sea"
+      stillAlt: "Sunlit Mallorcan limestone balcony with fresh figs, olive branch, linen table and turquoise Mediterranean sea",
+      viewDetails: "Full details",
+      footerPagesTitle: "Apartments & Guide",
+      mapOffline: "The interactive map could not be loaded right now. You can open Apartamentos Loremar directly in Google Maps:",
+      mapCanvasAria: "Interactive map of Portocolom and Apartamentos Loremar"
     },
     es: {
       flexible: "Flexible",
@@ -53,7 +62,11 @@
       decChildren: "Reducir niños",
       incChildren: "Añadir niño",
       mapAlt: "Mapa ilustrado de la costa de Portocolom con Apartamentos Loremar, Cala Marçal, Cala Sa Nau, s'Arenal y el faro",
-      stillAlt: "Balcón mallorquín de piedra arenisca al sol con higos frescos, rama de olivo, mesa de lino y mar turquesa"
+      stillAlt: "Balcón mallorquín de piedra arenisca al sol con higos frescos, rama de olivo, mesa de lino y mar turquesa",
+      viewDetails: "Ver ficha",
+      footerPagesTitle: "Apartamentos y Guía",
+      mapOffline: "No se pudo cargar el mapa interactivo en este momento. Puedes abrir Apartamentos Loremar directamente en Google Maps:",
+      mapCanvasAria: "Mapa interactivo de Portocolom y Apartamentos Loremar"
     },
     de: {
       flexible: "Flexibel",
@@ -66,7 +79,11 @@
       decChildren: "Kinder verringern",
       incChildren: "Kinder erhöhen",
       mapAlt: "Illustrierte Küstenkarte von Portocolom mit Apartamentos Loremar, Cala Marçal, Cala Sa Nau, s'Arenal und Leuchtturm",
-      stillAlt: "Sonniger mallorquinischer Sandsteinbalkon mit frischen Feigen, Olivenzweig, Leinentisch und türkisblauem Meer"
+      stillAlt: "Sonniger mallorquinischer Sandsteinbalkon mit frischen Feigen, Olivenzweig, Leinentisch und türkisblauem Meer",
+      viewDetails: "Details ansehen",
+      footerPagesTitle: "Apartments & Guide",
+      mapOffline: "Die interaktive Karte konnte gerade nicht geladen werden. Sie können Apartamentos Loremar direkt in Google Maps öffnen:",
+      mapCanvasAria: "Interaktive Karte von Portocolom und Apartamentos Loremar"
     }
   };
 
@@ -86,6 +103,12 @@
       aptNum: 1,
       index: 0,
       lastFocus: null
+    },
+    map: {
+      mode: "illustrated",
+      status: "idle",
+      instance: null,
+      markers: []
     },
     drawerOpen: false,
     heroVisible: true,
@@ -107,6 +130,16 @@
 
   function getExtra() {
     return UI_EXTRA[state.lang] || UI_EXTRA[DEFAULT_LANG];
+  }
+
+  function getV2() {
+    return V2 || global.LOREMAR_V2 || null;
+  }
+
+  function getV2Copy() {
+    var v2 = getV2();
+    if (!v2 || !v2.COPY) return null;
+    return v2.COPY[state.lang] || v2.COPY[DEFAULT_LANG] || null;
   }
 
   function resolvePath(obj, path) {
@@ -614,9 +647,17 @@
       metaStrip.appendChild(el("li", { text: labels.guests }));
 
       /* CTA row */
+      var extra = getExtra();
+      var detailLabel = extra.viewDetails + " →";
       var ctaRow = el("div", { class: "apt-cta-row" }, [
         el("p", { text: info.desc }),
         el("div", { class: "apt-cta-actions" }, [
+          el("a", {
+            class: "btn btn--ghost btn--sm",
+            href: "loremar-" + apt.n + ".html?lang=" + encodeURIComponent(state.lang),
+            text: detailLabel,
+            dataset: { aptPage: apt.n }
+          }),
           el("button", {
             type: "button",
             class: "btn btn--outline",
@@ -840,6 +881,453 @@
       ]);
       if (openIndices[j]) details.open = true;
       dom.faqList.appendChild(details);
+    }
+  }
+
+  /* --------------------------------------------------------------------------
+     V2: Cross-Page Language Links, Trust & House Rules, Dual Map Toggle
+     -------------------------------------------------------------------------- */
+
+  function buildLangHref(rawHref, lang) {
+    if (!rawHref) return rawHref;
+    var hashIdx = rawHref.indexOf("#");
+    var baseAndQuery = hashIdx !== -1 ? rawHref.slice(0, hashIdx) : rawHref;
+    var hashPart = hashIdx !== -1 ? rawHref.slice(hashIdx) : "";
+    var qIdx = baseAndQuery.indexOf("?");
+    var basePath = qIdx !== -1 ? baseAndQuery.slice(0, qIdx) : baseAndQuery;
+    var queryStr = qIdx !== -1 ? baseAndQuery.slice(qIdx + 1) : "";
+    try {
+      var params = new URLSearchParams(queryStr);
+      params.set("lang", lang);
+      return basePath + "?" + params.toString() + hashPart;
+    } catch (_) {
+      return basePath + "?lang=" + encodeURIComponent(lang) + hashPart;
+    }
+  }
+
+  function syncCrossPageLangLinks() {
+    var links = doc.querySelectorAll('a[href^="loremar-"], a[href^="guia-loremar"]');
+    for (var i = 0; i < links.length; i++) {
+      var raw = links[i].getAttribute("href");
+      if (raw) {
+        links[i].setAttribute("href", buildLangHref(raw, state.lang));
+      }
+    }
+  }
+
+  function renderTrustAndRules() {
+    var extra = getExtra();
+    var v2 = getV2();
+    var v2Copy = getV2Copy();
+
+    if (dom.footerPagesTitle) {
+      dom.footerPagesTitle.textContent = extra.footerPagesTitle;
+    }
+
+    if (!v2Copy || !v2Copy.trust) return;
+    var trust = v2Copy.trust;
+
+    if (dom.footerGuideLink && trust.guideBtn) {
+      dom.footerGuideLink.textContent = trust.guideBtn;
+    }
+
+    if (dom.trustEyebrow) dom.trustEyebrow.textContent = trust.eyebrow;
+    if (dom.trustTitle) dom.trustTitle.textContent = trust.title;
+    if (dom.trustSubtitle) dom.trustSubtitle.textContent = trust.subtitle;
+
+    if (dom.trustPillars && Array.isArray(trust.pillars)) {
+      dom.trustPillars.textContent = "";
+      for (var i = 0; i < trust.pillars.length; i++) {
+        var pillar = trust.pillars[i];
+        dom.trustPillars.appendChild(
+          el("li", { class: "trust-pillar" }, [
+            el("span", { class: "trust-pillar__num", "aria-hidden": "true", text: pillar.num }),
+            el("h3", { class: "trust-pillar__title", text: pillar.title }),
+            el("p", { class: "trust-pillar__desc", text: pillar.desc })
+          ])
+        );
+      }
+    }
+
+    if (dom.rulesEyebrow) dom.rulesEyebrow.textContent = trust.rulesEyebrow;
+    if (dom.rulesTitle) dom.rulesTitle.textContent = trust.rulesTitle;
+
+    if (dom.rulesList && Array.isArray(trust.rules)) {
+      dom.rulesList.textContent = "";
+      for (var r = 0; r < trust.rules.length; r++) {
+        var rule = trust.rules[r];
+        dom.rulesList.appendChild(
+          el("div", { class: "rules-list__row" }, [
+            el("dt", { text: rule.label }),
+            el("dd", { text: rule.value })
+          ])
+        );
+      }
+    }
+
+    if (dom.policyEyebrow) dom.policyEyebrow.textContent = trust.policyEyebrow;
+    if (dom.policyTitle) dom.policyTitle.textContent = trust.policyTitle;
+
+    if (dom.policyChecks && Array.isArray(trust.policyPoints)) {
+      dom.policyChecks.textContent = "";
+      for (var p = 0; p < trust.policyPoints.length; p++) {
+        dom.policyChecks.appendChild(el("li", { text: trust.policyPoints[p] }));
+      }
+    }
+
+    if (dom.verifiedEyebrow) dom.verifiedEyebrow.textContent = trust.verifiedEyebrow;
+    if (dom.verifiedText) dom.verifiedText.textContent = trust.verifiedText;
+
+    var platforms = v2 && v2.REVIEWS && v2.REVIEWS.PLATFORMS ? v2.REVIEWS.PLATFORMS : null;
+    if (dom.verifiedGoogleBtn) {
+      dom.verifiedGoogleBtn.textContent = trust.googleBtn;
+      if (platforms && platforms.googleMapsUrl) {
+        dom.verifiedGoogleBtn.setAttribute("href", platforms.googleMapsUrl);
+      }
+    }
+    if (dom.verifiedBookingBtn) {
+      dom.verifiedBookingBtn.textContent = trust.bookingBtn;
+      if (platforms && platforms.bookingUrl) {
+        dom.verifiedBookingBtn.setAttribute("href", platforms.bookingUrl);
+      }
+    }
+    if (dom.verifiedGuideBtn) {
+      dom.verifiedGuideBtn.textContent = trust.guideBtn;
+    }
+  }
+
+  function getMapPoints() {
+    var v2 = getV2();
+    return v2 && Array.isArray(v2.MAP_POINTS) ? v2.MAP_POINTS : [];
+  }
+
+  function buildMapPopup(point) {
+    var lang = state.lang;
+    var distText = (point.dist && (point.dist[lang] || point.dist[DEFAULT_LANG])) || "";
+    var nameText = (point.name && (point.name[lang] || point.name[DEFAULT_LANG])) || "";
+    var noteText = (point.note && (point.note[lang] || point.note[DEFAULT_LANG])) || "";
+    var distClass = "loremar-popup__dist";
+    if (point.kind === "beach") {
+      distClass += " loremar-popup__dist--beach";
+    } else if (point.kind === "landmark") {
+      distClass += " loremar-popup__dist--landmark";
+    }
+    return el("div", { class: "loremar-popup" }, [
+      el("span", { class: distClass, text: distText }),
+      el("strong", { class: "loremar-popup__title", text: nameText }),
+      el("p", { class: "loremar-popup__note", text: noteText })
+    ]);
+  }
+
+  function refreshInteractiveMapPopups() {
+    if (!state.map.markers || !state.map.markers.length) return;
+    for (var i = 0; i < state.map.markers.length; i++) {
+      var entry = state.map.markers[i];
+      if (!entry || !entry.marker || !entry.point) continue;
+      try {
+        entry.marker.setPopupContent(buildMapPopup(entry.point));
+        var ptName =
+          (entry.point.name && (entry.point.name[state.lang] || entry.point.name[DEFAULT_LANG])) || "";
+        var markerEl = typeof entry.marker.getElement === "function" ? entry.marker.getElement() : null;
+        if (markerEl && ptName) {
+          markerEl.setAttribute("title", ptName);
+          markerEl.setAttribute("aria-label", ptName);
+        }
+      } catch (_) {
+        /* ignore */
+      }
+    }
+  }
+
+  function renderMapStatusMessage(kind) {
+    if (!dom.mapStatus) return;
+    var v2Copy = getV2Copy();
+    var mt = v2Copy && v2Copy.mapToggle ? v2Copy.mapToggle : null;
+    var extra = getExtra();
+
+    dom.mapStatus.textContent = "";
+
+    if (kind === "loading") {
+      dom.mapStatus.textContent = (mt && mt.loading) || "Loading interactive map…";
+      dom.mapStatus.hidden = false;
+      return;
+    }
+
+    if (kind === "error") {
+      var mapsHref = CONTACT && CONTACT.mapsUrl
+        ? CONTACT.mapsUrl
+        : "https://www.google.com/maps/search/?api=1&query=Carrer+de+la+Gavina+21+07670+Portocolom";
+      var mapsLabel = (mt && mt.openMaps) || "Open in Google Maps";
+      var wrap = el("span", null, [
+        el("span", { text: extra.mapOffline }),
+        el("br"),
+        el("a", {
+          href: mapsHref,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          class: "btn btn--outline btn--sm",
+          style: "margin-top:0.75rem;",
+          text: mapsLabel
+        })
+      ]);
+      dom.mapStatus.appendChild(wrap);
+      dom.mapStatus.hidden = false;
+      return;
+    }
+
+    dom.mapStatus.hidden = true;
+  }
+
+  function renderMapToggleLabels() {
+    var extra = getExtra();
+    var v2Copy = getV2Copy();
+    var mt = v2Copy && v2Copy.mapToggle ? v2Copy.mapToggle : null;
+
+    if (dom.interactiveMap) {
+      dom.interactiveMap.setAttribute("aria-label", extra.mapCanvasAria);
+    }
+
+    if (mt) {
+      if (dom.mapToggleGroup) dom.mapToggleGroup.setAttribute("aria-label", mt.ariaLabel);
+      if (dom.mapBtnIllustrated) dom.mapBtnIllustrated.textContent = mt.illustrated;
+      if (dom.mapBtnInteractive) dom.mapBtnInteractive.textContent = mt.interactive;
+      if (dom.mapCaptionInteractive) dom.mapCaptionInteractive.textContent = mt.captionInteractive;
+    }
+
+    if (state.map.status === "ready") {
+      refreshInteractiveMapPopups();
+      if (state.map.tilesFailed) {
+        renderMapStatusMessage("error");
+      }
+    } else if (state.map.status === "loading" || state.map.status === "error") {
+      renderMapStatusMessage(state.map.status);
+    }
+  }
+
+  function initLeafletMap() {
+    if (!dom.interactiveMap) return;
+    if (state.map.instance) {
+      state.map.status = "ready";
+      if (!state.map.tilesFailed && dom.mapStatus) dom.mapStatus.hidden = true;
+      try {
+        state.map.instance.invalidateSize();
+      } catch (_) {
+        /* ignore */
+      }
+      return;
+    }
+
+    var L = global.L;
+    if (!L || typeof L.map !== "function") {
+      state.map.status = "error";
+      renderMapStatusMessage("error");
+      return;
+    }
+
+    try {
+      var map = L.map(dom.interactiveMap, {
+        center: [39.4125, 3.2605],
+        zoom: 14,
+        scrollWheelZoom: false
+      });
+
+      var anyTileLoaded = false;
+      var osmErrors = 0;
+
+      var osmLayer = L.tileLayer(
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+          attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors',
+          maxZoom: 19
+        }
+      );
+
+      osmLayer.on("tileload", function () {
+        anyTileLoaded = true;
+        state.map.tilesFailed = false;
+        if (dom.mapStatus) dom.mapStatus.hidden = true;
+      });
+
+      osmLayer.on("tileerror", function () {
+        osmErrors += 1;
+        if (!anyTileLoaded && osmErrors >= 3) {
+          state.map.tilesFailed = true;
+          if (state.map.mode === "interactive") {
+            renderMapStatusMessage("error");
+          }
+        }
+      });
+
+      osmLayer.addTo(map);
+
+      var points = getMapPoints();
+      var homeMarker = null;
+      state.map.markers = [];
+
+      for (var i = 0; i < points.length; i++) {
+        var pt = points[i];
+        var isHome = pt.kind === "home";
+        var size = isHome ? 34 : 28;
+        var half = size / 2;
+        var pinKind = pt.kind === "beach" ? "beach" : pt.kind === "landmark" ? "landmark" : "home";
+        var ptName = (pt.name && (pt.name[state.lang] || pt.name[DEFAULT_LANG])) || "";
+
+        var icon = L.divIcon({
+          className: "loremar-pin-icon",
+          html: '<span class="loremar-pin loremar-pin--' + pinKind + '" aria-hidden="true"></span>',
+          iconSize: [size, size],
+          iconAnchor: [half, half],
+          popupAnchor: [0, -(half + 2)]
+        });
+
+        var marker = L.marker([pt.lat, pt.lng], {
+          icon: icon,
+          title: ptName,
+          alt: ptName,
+          zIndexOffset: isHome ? 500 : 0
+        }).addTo(map);
+
+        marker.bindPopup(buildMapPopup(pt), {
+          maxWidth: 270,
+          closeButton: true
+        });
+
+        state.map.markers.push({ point: pt, marker: marker });
+        if (pt.id === "loremar" || (isHome && !homeMarker)) {
+          homeMarker = marker;
+        }
+      }
+
+      state.map.instance = map;
+      state.map.status = "ready";
+      if (dom.mapStatus) dom.mapStatus.hidden = true;
+
+      map.invalidateSize();
+      if (homeMarker) {
+        homeMarker.openPopup();
+      }
+      setTimeout(function () {
+        try {
+          if (state.map.instance) {
+            state.map.instance.invalidateSize();
+          }
+        } catch (_) {
+          /* ignore */
+        }
+      }, 120);
+    } catch (_) {
+      state.map.status = "error";
+      renderMapStatusMessage("error");
+    }
+  }
+
+  function loadLeafletAndInitMap() {
+    if (state.map.status === "loading" || state.map.status === "ready") return;
+
+    if (global.L && typeof global.L.map === "function") {
+      initLeafletMap();
+      return;
+    }
+
+    state.map.status = "loading";
+    renderMapStatusMessage("loading");
+
+    try {
+      if (!doc.getElementById("leaflet-css")) {
+        var cssLink = doc.createElement("link");
+        cssLink.id = "leaflet-css";
+        cssLink.rel = "stylesheet";
+        cssLink.href = LEAFLET_CSS_URL;
+        cssLink.onerror = function () {
+          /* Non-fatal if CSS fails independently; JS handler covers full failure */
+        };
+        doc.head.appendChild(cssLink);
+      }
+
+      var prevScript = doc.getElementById("leaflet-js");
+      if (prevScript && prevScript.parentNode) {
+        prevScript.parentNode.removeChild(prevScript);
+      }
+
+      var settled = false;
+      var timeoutId = setTimeout(function () {
+        if (settled) return;
+        settled = true;
+        if (global.L && typeof global.L.map === "function") {
+          initLeafletMap();
+        } else {
+          state.map.status = "error";
+          renderMapStatusMessage("error");
+        }
+      }, 9000);
+
+      var script = doc.createElement("script");
+      script.id = "leaflet-js";
+      script.src = LEAFLET_JS_URL;
+      script.async = true;
+
+      script.onload = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeoutId);
+        if (global.L && typeof global.L.map === "function") {
+          initLeafletMap();
+        } else {
+          state.map.status = "error";
+          renderMapStatusMessage("error");
+        }
+      };
+
+      script.onerror = function () {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timeoutId);
+        state.map.status = "error";
+        renderMapStatusMessage("error");
+      };
+
+      doc.head.appendChild(script);
+    } catch (_) {
+      state.map.status = "error";
+      renderMapStatusMessage("error");
+    }
+  }
+
+  function setMapMode(mode) {
+    var isInteractive = mode === "interactive";
+    state.map.mode = isInteractive ? "interactive" : "illustrated";
+
+    if (dom.mapBtnIllustrated) {
+      dom.mapBtnIllustrated.setAttribute("aria-pressed", isInteractive ? "false" : "true");
+    }
+    if (dom.mapBtnInteractive) {
+      dom.mapBtnInteractive.setAttribute("aria-pressed", isInteractive ? "true" : "false");
+    }
+    if (dom.illustratedMapFrame) {
+      dom.illustratedMapFrame.hidden = isInteractive;
+    }
+    if (dom.interactiveMapWrap) {
+      dom.interactiveMapWrap.hidden = !isInteractive;
+    }
+    if (dom.mapCaptionInteractive) {
+      dom.mapCaptionInteractive.hidden = !isInteractive;
+    }
+
+    if (isInteractive) {
+      if (state.map.status === "ready" && state.map.instance) {
+        setTimeout(function () {
+          try {
+            if (state.map.instance) {
+              state.map.instance.invalidateSize();
+            }
+          } catch (_) {
+            /* ignore */
+          }
+        }, 60);
+      } else {
+        loadLeafletAndInitMap();
+      }
     }
   }
 
@@ -1396,8 +1884,11 @@
     renderPricing(copy);
     renderBeachChecklist(copy);
     renderAreaGuide(copy);
+    renderTrustAndRules();
+    renderMapToggleLabels();
     renderFaqs(copy);
     updateEstimator();
+    syncCrossPageLangLinks();
 
     if (state.lightbox.open) {
       buildLightboxThumbs();
@@ -1513,6 +2004,13 @@
           state.children = Math.min(5, Math.max(0, state.children + delta));
         }
         updateEstimator();
+        return;
+      }
+
+      /* Dual Illustrated / Interactive Map toggle */
+      var mapModeBtn = e.target.closest("[data-map-mode]");
+      if (mapModeBtn) {
+        setMapMode(mapModeBtn.dataset.mapMode);
         return;
       }
 
@@ -1752,6 +2250,35 @@
     dom.marketWeek = doc.getElementById("market-week");
     dom.allMarketsList = doc.getElementById("all-markets-list");
     dom.faqList = doc.getElementById("faq-list");
+
+    /* V2: Dual Map Toggle */
+    dom.mapToggleGroup = doc.getElementById("map-toggle-group");
+    dom.mapBtnIllustrated = doc.getElementById("map-btn-illustrated");
+    dom.mapBtnInteractive = doc.getElementById("map-btn-interactive");
+    dom.illustratedMapFrame = doc.getElementById("illustrated-map-frame");
+    dom.interactiveMapWrap = doc.getElementById("interactive-map-wrap");
+    dom.interactiveMap = doc.getElementById("interactive-map");
+    dom.mapStatus = doc.getElementById("interactive-map-status");
+    dom.mapCaptionInteractive = doc.getElementById("map-caption-interactive");
+
+    /* V2: Trust, House Rules & Footer Links */
+    dom.trustEyebrow = doc.getElementById("trust-eyebrow");
+    dom.trustTitle = doc.getElementById("trust-title");
+    dom.trustSubtitle = doc.getElementById("trust-subtitle");
+    dom.trustPillars = doc.getElementById("trust-pillars");
+    dom.rulesEyebrow = doc.getElementById("rules-eyebrow");
+    dom.rulesTitle = doc.getElementById("rules-title");
+    dom.rulesList = doc.getElementById("rules-list");
+    dom.policyEyebrow = doc.getElementById("policy-eyebrow");
+    dom.policyTitle = doc.getElementById("policy-title");
+    dom.policyChecks = doc.getElementById("policy-checks");
+    dom.verifiedEyebrow = doc.getElementById("verified-eyebrow");
+    dom.verifiedText = doc.getElementById("verified-text");
+    dom.verifiedGoogleBtn = doc.getElementById("verified-google-btn");
+    dom.verifiedBookingBtn = doc.getElementById("verified-booking-btn");
+    dom.verifiedGuideBtn = doc.getElementById("verified-guide-btn");
+    dom.footerPagesTitle = doc.getElementById("footer-pages-title");
+    dom.footerGuideLink = doc.getElementById("footer-guide-link");
 
     dom.lightbox = doc.getElementById("lightbox");
     dom.lbStage = doc.getElementById("lightbox-stage");

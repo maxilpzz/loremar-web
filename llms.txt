@@ -61,3 +61,11 @@ Requests are answered personally by the family with zero OTA commissions:
 - **Phone & WhatsApp**: +34 601 98 39 70 (`https://wa.me/34601983970`)
 - **Email**: info@loremar-mallorca.es
 - **Google Maps**: https://www.google.com/maps/search/?api=1&query=Carrer+de+la+Gavina+21+07670+Portocolom
+
+## Dedicated Pages & Resources
+All pages support `?lang=en`, `?lang=es`, and `?lang=de`:
+- **Loremar 1 (`VT/586`, 60 m², 3 balconies)**: https://www.loremar-mallorca.es/loremar-1.html
+- **Loremar 2 (`VT/410`, 62 m², 2 balconies)**: https://www.loremar-mallorca.es/loremar-2.html
+- **Loremar 3 (`VT/585`, 72 m², largest living room)**: https://www.loremar-mallorca.es/loremar-3.html
+- **Printable Guest Guide & Brochure (A4 PDF-ready)**: https://www.loremar-mallorca.es/guia-loremar.html
+

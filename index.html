@@ -60,6 +60,7 @@
   <!-- Stylesheets -->
   <link rel="stylesheet" href="styles/design-system.css">
   <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/v2.css">
 
   <!-- Structured Data (JSON-LD @graph) -->
   <script type="application/ld+json">
@@ -344,6 +345,7 @@
 
   <!-- Data & Application Logic (zero-dependency vanilla JS) -->
   <script src="js/data.js" defer></script>
+  <script src="js/v2-data.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
@@ -605,6 +607,7 @@
             <div class="apt-cta-row">
               <p>A bright 60 m² flat where even the twin bedroom opens onto its own private balcony—ideal for couples or families who appreciate an extra corner of morning sun.</p>
               <div class="apt-cta-actions">
+                <a class="btn btn--ghost btn--sm" href="loremar-1.html" data-apt-page="1">Full details →</a>
                 <button type="button" class="btn btn--outline" data-open-lightbox="1" data-photo-index="0">Open photo gallery</button>
                 <button type="button" class="btn btn--primary" data-select-apt="1">Estimate this apartment</button>
               </div>
@@ -650,6 +653,7 @@
             <div class="apt-cta-row">
               <p>Our balanced 62 m² floor plan with balconies opening off both the living room and the kitchen, letting the sea breeze drift right through the apartment.</p>
               <div class="apt-cta-actions">
+                <a class="btn btn--ghost btn--sm" href="loremar-2.html" data-apt-page="2">Full details →</a>
                 <button type="button" class="btn btn--outline" data-open-lightbox="2" data-photo-index="1">Open photo gallery</button>
                 <button type="button" class="btn btn--primary" data-select-apt="2">Estimate this apartment</button>
               </div>
@@ -695,6 +699,7 @@
             <div class="apt-cta-row">
               <p>At 72 m², Loremar 3 gives you the largest living room in the trio—extra breathing space for longer stays, unhurried dinners and rainy-day reading.</p>
               <div class="apt-cta-actions">
+                <a class="btn btn--ghost btn--sm" href="loremar-3.html" data-apt-page="3">Full details →</a>
                 <button type="button" class="btn btn--outline" data-open-lightbox="3" data-photo-index="0">Open photo gallery</button>
                 <button type="button" class="btn btn--primary" data-select-apt="3">Estimate this apartment</button>
               </div>
@@ -972,18 +977,27 @@ Guests: 2 adults</pre>
           </figure>
         </div>
 
-        <!-- Bespoke Illustrated Coastal Map -->
+        <!-- Bespoke Illustrated & Interactive Coastal Map -->
         <div class="illustrated-map-card reveal">
-          <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:0.75rem 2rem; margin-bottom:1.15rem;">
-            <div>
-              <p class="eyebrow eyebrow--teal" style="margin-bottom:0.45rem;" data-i18n="area.mapCard.eyebrow">Orientation</p>
+          <div class="map-card-head">
+            <div class="map-card-head__copy">
+              <p class="eyebrow eyebrow--teal" data-i18n="area.mapCard.eyebrow">Orientation</p>
               <h3 data-i18n="area.mapCard.title">Between Cala Marçal &amp; the Old Harbour</h3>
+              <p data-i18n="area.mapCard.subtitle">Carrer de la Gavina 21 sits on the quiet headland right beside Cala Marçal, 3 km south of Portocolom's historic harbour promenade.</p>
             </div>
-            <p class="muted" style="font-size:var(--text-sm); max-width:50ch; margin:0;" data-i18n="area.mapCard.subtitle">Carrer de la Gavina 21 sits on the quiet headland right beside Cala Marçal, 3 km south of Portocolom's historic harbour promenade.</p>
+            <div class="map-toggle-group" id="map-toggle-group" role="group" aria-label="Switch map view">
+              <button type="button" id="map-btn-illustrated" class="map-toggle-btn" aria-pressed="true" data-map-mode="illustrated">Illustrated Map</button>
+              <button type="button" id="map-btn-interactive" class="map-toggle-btn" aria-pressed="false" data-map-mode="interactive">Interactive Map</button>
+            </div>
           </div>
 
-          <div class="illustrated-map-card__frame">
+          <div class="illustrated-map-card__frame" id="illustrated-map-frame">
             <img src="img/portocolom-map.webp" alt="Illustrated coastal map of Portocolom showing Apartamentos Loremar, Cala Marçal, Cala Sa Nau, s'Arenal and the lighthouse" width="1344" height="756" loading="lazy" decoding="async">
+          </div>
+
+          <div class="interactive-map-wrap" id="interactive-map-wrap" hidden>
+            <div id="interactive-map" class="interactive-map-canvas" role="region" aria-label="Interactive map of Portocolom and Apartamentos Loremar"></div>
+            <p class="interactive-map-status" id="interactive-map-status" hidden></p>
           </div>
 
           <div class="illustrated-map-card__footer">
@@ -992,6 +1006,7 @@ Guests: 2 adults</pre>
               <li><span class="illustrated-map-card__dot illustrated-map-card__dot--teal" aria-hidden="true"></span>Cala Marçal (50 m)</li>
               <li><span class="illustrated-map-card__dot illustrated-map-card__dot--sea" aria-hidden="true"></span>Portocolom &amp; Faro (3 km)</li>
             </ul>
+            <p class="map-caption-interactive" id="map-caption-interactive" hidden>Tap any marker to explore distances from Carrer de la Gavina 21.</p>
             <a href="https://www.google.com/maps/search/?api=1&amp;query=Carrer+de+la+Gavina+21+07670+Portocolom" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm" data-i18n="area.mapCard.openMaps">Open in Google Maps</a>
           </div>
         </div>
@@ -1128,7 +1143,101 @@ Guests: 2 adults</pre>
     </section>
 
     <!-- ======================================================================
-         9. FREQUENTLY ASKED QUESTIONS
+         9. TRUST, HIGHLIGHTS & HOUSE RULES
+         ====================================================================== -->
+    <section id="rules" class="band band--linen trust-section">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow" id="trust-eyebrow">Direct &amp; Transparent</p>
+            <h2 id="trust-title">Book straight with our family, with everything clear from the start</h2>
+          </div>
+          <p id="trust-subtitle">No intermediaries, no hidden cleaning surcharges, and real Balearic tourist licences for every apartment.</p>
+        </div>
+
+        <ol class="trust-pillars reveal" id="trust-pillars">
+          <li class="trust-pillar">
+            <span class="trust-pillar__num" aria-hidden="true">01</span>
+            <h3 class="trust-pillar__title">Direct Family Booking</h3>
+            <p class="trust-pillar__desc">Speak straight with us via WhatsApp or email—zero OTA commissions and the same honest rate seven days a week.</p>
+          </li>
+          <li class="trust-pillar">
+            <span class="trust-pillar__num" aria-hidden="true">02</span>
+            <h3 class="trust-pillar__title">Officially Licensed</h3>
+            <p class="trust-pillar__desc">Every first-floor unit holds a registered Balearic tourist licence (VT/586, VT/410, VT/585) in full compliance with local regulations.</p>
+          </li>
+          <li class="trust-pillar">
+            <span class="trust-pillar__num" aria-hidden="true">03</span>
+            <h3 class="trust-pillar__title">Renovated in 2021</h3>
+            <p class="trust-pillar__desc">Modern kitchens and walk-in showers, Emma One mattresses with toppers, air conditioning, mosquito nets and fast fibre Wi-Fi.</p>
+          </li>
+          <li class="trust-pillar">
+            <span class="trust-pillar__num" aria-hidden="true">04</span>
+            <h3 class="trust-pillar__title">50 m to Cala Marçal</h3>
+            <p class="trust-pillar__desc">Walk to the sand in under a minute with a neighbourhood restaurant next door, supermarket on foot and free street parking.</p>
+          </li>
+        </ol>
+
+        <div class="rules-split">
+          <div class="rules-card reveal">
+            <p class="eyebrow" id="rules-eyebrow">House Information</p>
+            <h3 id="rules-title">Practical details &amp; house rules</h3>
+            <dl class="rules-list" id="rules-list">
+              <div class="rules-list__row">
+                <dt>Check-in</dt>
+                <dd>Typically from 15:00 — coordinated flexibly with your flight so you arrive without hurry.</dd>
+              </div>
+              <div class="rules-list__row">
+                <dt>Check-out</dt>
+                <dd>By 10:00 on departure day (ask us if you have a late flight and we will help whenever possible).</dd>
+              </div>
+              <div class="rules-list__row">
+                <dt>Occupancy &amp; Children</dt>
+                <dd>Maximum 4 guests per apartment. Children under 14 stay free; baby high chair available on request.</dd>
+              </div>
+              <div class="rules-list__row">
+                <dt>House Atmosphere</dt>
+                <dd>Quiet residential street near the bay; all apartments are non-smoking indoors.</dd>
+              </div>
+              <div class="rules-list__row">
+                <dt>Parking</dt>
+                <dd>Free public street parking right beside the house on Carrer de la Gavina and adjacent streets.</dd>
+              </div>
+              <div class="rules-list__row">
+                <dt>Payment &amp; Ecotasa</dt>
+                <dd>Personal confirmation directly with us. Visa and Mastercard accepted; Balearic ecotasa is paid on arrival.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="direct-policy-card reveal reveal-delay-1">
+            <div>
+              <p class="eyebrow eyebrow--light" id="policy-eyebrow">How Direct Booking Works</p>
+              <h3 id="policy-title">Personal, transparent and commission-free</h3>
+              <ul class="policy-checks" id="policy-checks">
+                <li>Send your preferred dates by WhatsApp or email—we reply personally to confirm availability.</li>
+                <li>Zero portal mark-ups: the seasonal rate shown on this website is the rate you pay, weekdays and weekends alike.</li>
+                <li>Flexible arrival coordination tailored to your Palma (PMI) flight, plus optional private airport transfers.</li>
+                <li>Clear stay terms and payment details confirmed directly in writing before you travel.</li>
+              </ul>
+            </div>
+
+            <div class="verified-links" id="verified-links">
+              <p class="eyebrow eyebrow--light" id="verified-eyebrow">Independent Guest Profiles</p>
+              <p id="verified-text">Read independent guest impressions on Google Maps or Booking.com—then enquire directly with us for the best rate.</p>
+              <div class="verified-links__actions">
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Apartamentos+Loremar+Portocolom" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light btn--sm" id="verified-google-btn">Google Maps</a>
+                <a href="https://www.booking.com/hotel/es/apartamentos-loremar.html" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light btn--sm" id="verified-booking-btn">Booking.com</a>
+                <a href="guia-loremar.html" class="btn btn--primary btn--sm" id="verified-guide-btn">Printable Guest Guide</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         10. FREQUENTLY ASKED QUESTIONS
          ====================================================================== -->
     <section id="faq" class="band faq-section">
       <div class="container">
@@ -1183,6 +1292,15 @@ Guests: 2 adults</pre>
         <div class="footer-brand">
           <img src="img/logo-loremar-light.svg" alt="Apartamentos Loremar" width="232" height="52" loading="lazy" decoding="async">
           <p data-i18n="footer.tagline">Family-run holiday apartments fifty metres from Cala Marçal, Portocolom.</p>
+          <nav aria-label="Apartments and guest guide" style="margin-top:1.35rem;">
+            <h4 class="footer-col__title" id="footer-pages-title">Apartments &amp; Guide</h4>
+            <ul class="footer-list" style="flex-direction:row; flex-wrap:wrap; gap:0.45rem 1.15rem;">
+              <li><a href="loremar-1.html">Loremar 1</a></li>
+              <li><a href="loremar-2.html">Loremar 2</a></li>
+              <li><a href="loremar-3.html">Loremar 3</a></li>
+              <li><a href="guia-loremar.html" id="footer-guide-link">Printable Guest Guide</a></li>
+            </ul>
+          </nav>
         </div>
 
         <div>

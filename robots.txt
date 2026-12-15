@@ -1,0 +1,46 @@
+# robots.txt for Apartamentos Loremar (Portocolom, Mallorca)
+# Canonical domain: https://www.loremar-mallorca.es
+# AI/LLM structured property summary: https://www.loremar-mallorca.es/llms.txt
+
+User-agent: *
+Allow: /
+
+# Major search engine crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# AI discovery & travel assistant crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.loremar-mallorca.es/sitemap.xml

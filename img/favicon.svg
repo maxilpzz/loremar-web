@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Apartamentos Loremar">
+  <!-- Deep Mediterranean Sea Navy Tile -->
+  <rect width="64" height="64" rx="12" fill="#12263A"/>
+  <!-- Subtle Architectural Inner Frame -->
+  <rect x="4" y="4" width="56" height="56" rx="8.5" fill="none" stroke="#F7F4EE" stroke-width="1" stroke-opacity="0.16"/>
+  <!-- Balearic Arch, Horizon & Terracotta Sun -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M16 48V28a16 16 0 0 1 32 0v20" stroke="#F7F4EE" stroke-width="3.2"/>
+    <line x1="11.5" y1="48" x2="52.5" y2="48" stroke="#F7F4EE" stroke-width="2.4"/>
+    <circle cx="32" cy="26.5" r="6" fill="#B85D3B" stroke="none"/>
+    <line x1="22" y1="38.5" x2="42" y2="38.5" stroke="#F7F4EE" stroke-width="2.2"/>
+    <line x1="26" y1="43.5" x2="38" y2="43.5" stroke="#F7F4EE" stroke-width="1.9" stroke-opacity="0.68"/>
+  </g>
+</svg>

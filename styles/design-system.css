@@ -1,0 +1,748 @@
+/* ==========================================================================
+   APARTAMENTOS LOREMAR — BALEARIC EDITORIAL DESIGN SYSTEM
+   Portocolom, Mallorca · 50m from Cala Marçal
+   Palette: Sun-washed limestone, raw linen, deep Mediterranean ink & terracotta
+   Typography: Cormorant Garamond (editorial serif) + Plus Jakarta Sans (UI/body)
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg-limestone: #F7F4EE;
+  --bg-linen: #EFEAE0;
+  --bg-plaster: #FCFBF8;
+
+  /* Mediterranean Inks */
+  --ink-sea: #12263A;
+  --ink-sea-deep: #0B1928;
+  --ink-sea-hover: #1B3753;
+  --ink-slate: #4F5E6B;
+
+  /* Sun-Baked Mallorcan Accents */
+  --accent-terracotta: #B85D3B;
+  --accent-terracotta-hover: #9C4A2B;
+  --accent-terracotta-light: #D97E5C;
+  --accent-terracotta-soft: #F3E4DC;
+  --accent-teal: #1E5F6E;
+  --accent-teal-soft: #E3EFF1;
+  --accent-olive: #566848;
+  --accent-olive-soft: #E9EFE4;
+
+  /* Architectural Borders & Hairlines */
+  --border-stone: rgba(18, 38, 58, 0.12);
+  --border-stone-strong: rgba(18, 38, 58, 0.24);
+  --border-light: rgba(247, 244, 238, 0.18);
+  --border-light-strong: rgba(247, 244, 238, 0.36);
+
+  /* Semantic Text on Dark Surfaces */
+  --text-on-dark: #F7F4EE;
+  --text-on-dark-muted: rgba(247, 244, 238, 0.78);
+  --text-on-dark-subtle: rgba(247, 244, 238, 0.58);
+
+  /* Feedback States */
+  --status-warn-bg: #FAF0EC;
+  --status-warn-border: rgba(184, 93, 59, 0.35);
+  --status-warn-ink: #8E371B;
+
+  /* Typography Families */
+  --font-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Editorial Type Scale */
+  --text-eyebrow: 0.75rem;      /* 12px */
+  --text-xs: 0.8125rem;         /* 13px */
+  --text-sm: 0.875rem;          /* 14px */
+  --text-base: 1rem;            /* 16px */
+  --text-md: 1.0625rem;         /* 17px */
+  --text-lg: clamp(1.0625rem, 1.3vw, 1.2rem);
+  --text-h4: clamp(1.25rem, 1.5vw, 1.5rem);
+  --text-h3: clamp(1.55rem, 2.2vw, 2.05rem);
+  --text-h2: clamp(2.15rem, 3.6vw, 3.3rem);
+  --text-h1: clamp(2.75rem, 5.5vw, 4.85rem);
+
+  /* Spacing Rhythm */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Layout Metrics */
+  --container-max: 1280px;
+  --container-narrow: 940px;
+  --gutter: clamp(1.25rem, 4.5vw, 3.25rem);
+  --section-pad-y: clamp(4.5rem, 8vw, 7.5rem);
+  --section-pad-y-sm: clamp(2.75rem, 5vw, 4.25rem);
+  --header-height: 80px;
+
+  /* Architectural Radii */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Tactile Warm Elevations */
+  --shadow-xs: 0 1px 2px rgba(18, 38, 58, 0.05);
+  --shadow-sm: 0 6px 20px -6px rgba(18, 38, 58, 0.08), 0 1px 3px rgba(18, 38, 58, 0.04);
+  --shadow-md: 0 16px 40px -12px rgba(18, 38, 58, 0.12), 0 2px 8px rgba(18, 38, 58, 0.05);
+  --shadow-lg: 0 28px 64px -18px rgba(11, 25, 40, 0.28), 0 8px 22px -8px rgba(11, 25, 40, 0.12);
+
+  /* Motion Choreography */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 700ms;
+
+  /* Z-Index Scale */
+  --z-base: 1;
+  --z-header: 100;
+  --z-mobile-bar: 110;
+  --z-drawer: 200;
+  --z-lightbox: 1000;
+}
+
+/* --------------------------------------------------------------------------
+   1. Base Reset & Tactile Limestone Surface
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 20px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-limestone);
+  color: var(--ink-sea);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.68;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  position: relative;
+}
+
+/* Subtle architectural limestone/linen paper grain across canvas */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.surface-grain {
+  position: relative;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: color var(--dur-fast) var(--ease-out),
+              opacity var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background-color: var(--accent-terracotta-soft);
+  color: var(--ink-sea);
+}
+
+/* --------------------------------------------------------------------------
+   2. Accessibility, Skip Link & Focus States
+   -------------------------------------------------------------------------- */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  background: var(--ink-sea);
+  color: var(--bg-plaster);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transform: translateY(-160%);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-terracotta);
+  outline-offset: 3px;
+}
+
+.band--sea :focus-visible,
+.band--deep :focus-visible,
+.pricing-section :focus-visible,
+.site-footer :focus-visible,
+.hero :focus-visible,
+.lightbox :focus-visible {
+  outline-color: var(--accent-terracotta-light);
+}
+
+/* --------------------------------------------------------------------------
+   3. Typography Hierarchy
+   -------------------------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.014em;
+  margin: 0;
+  color: inherit;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-h1);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--text-h2);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+h3 {
+  font-size: var(--text-h3);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+h4 {
+  font-size: var(--text-h4);
+  font-weight: 500;
+  line-height: 1.22;
+}
+
+h1 em,
+h2 em,
+h3 em,
+.font-display em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+p {
+  margin: 0 0 1.15em;
+  max-width: 64ch;
+  text-wrap: pretty;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.lead {
+  font-size: var(--text-lg);
+  line-height: 1.65;
+  color: var(--ink-slate);
+}
+
+.muted {
+  color: var(--ink-slate);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Editorial Eyebrow — Architectural Hairline Rule (Zero Slop Pills) */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-terracotta);
+  margin-bottom: var(--space-4);
+}
+
+.eyebrow::before {
+  content: "";
+  display: block;
+  width: 1.75rem;
+  height: 1px;
+  background-color: currentColor;
+  flex: none;
+}
+
+.eyebrow--teal {
+  color: var(--accent-teal);
+}
+
+.eyebrow--light {
+  color: var(--accent-terracotta-light);
+}
+
+/* --------------------------------------------------------------------------
+   4. Container & Band Rhythm
+   -------------------------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: calc(var(--container-narrow) + var(--gutter) * 2);
+}
+
+.band {
+  padding-block: var(--section-pad-y);
+  position: relative;
+}
+
+.band--compact {
+  padding-block: var(--section-pad-y-sm);
+}
+
+.band--limestone {
+  background-color: var(--bg-limestone);
+  color: var(--ink-sea);
+}
+
+.band--linen {
+  background-color: var(--bg-linen);
+  color: var(--ink-sea);
+}
+
+.band--sea {
+  background-color: var(--ink-sea);
+  color: var(--text-on-dark);
+}
+
+.band--deep {
+  background-color: var(--ink-sea-deep);
+  color: var(--text-on-dark);
+}
+
+.section-head {
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
+  max-width: 46rem;
+}
+
+.section-head--split {
+  max-width: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(1.25rem, 3vw, 3rem);
+  align-items: end;
+}
+
+.section-head p {
+  margin-top: var(--space-4);
+  color: var(--ink-slate);
+  font-size: var(--text-md);
+}
+
+.band--sea .section-head p,
+.pricing-section .section-head p {
+  color: var(--text-on-dark-muted);
+}
+
+.divider-rule {
+  border: 0;
+  height: 1px;
+  background-color: var(--border-stone);
+  margin-block: var(--space-8);
+}
+
+/* --------------------------------------------------------------------------
+   5. Buttons (Tactile Architectural Controls)
+   -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.7rem 1.55rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  background: transparent;
+  color: var(--ink-sea);
+  transition: background-color var(--dur-fast) var(--ease-out),
+              border-color var(--dur-fast) var(--ease-out),
+              color var(--dur-fast) var(--ease-out),
+              transform var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.btn svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Primary: Sun-baked Mallorcan Terracotta */
+.btn--primary {
+  background-color: var(--accent-terracotta);
+  border-color: var(--accent-terracotta);
+  color: var(--bg-plaster);
+  box-shadow: 0 2px 10px -2px rgba(184, 93, 59, 0.34);
+}
+
+.btn--primary:hover {
+  background-color: var(--accent-terracotta-hover);
+  border-color: var(--accent-terracotta-hover);
+  color: var(--bg-plaster);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -6px rgba(156, 74, 43, 0.42);
+}
+
+/* Secondary: Deep Mediterranean Ink */
+.btn--secondary {
+  background-color: var(--ink-sea);
+  border-color: var(--ink-sea);
+  color: var(--bg-plaster);
+}
+
+.btn--secondary:hover {
+  background-color: var(--ink-sea-hover);
+  border-color: var(--ink-sea-hover);
+  color: var(--bg-plaster);
+  transform: translateY(-1px);
+}
+
+/* Outline on Light Canvas */
+.btn--outline {
+  background-color: transparent;
+  border-color: var(--border-stone-strong);
+  color: var(--ink-sea);
+}
+
+.btn--outline:hover {
+  background-color: rgba(18, 38, 58, 0.05);
+  border-color: var(--ink-sea);
+}
+
+/* Outline on Dark / Photo Surface */
+.btn--outline-light {
+  background-color: rgba(11, 25, 40, 0.22);
+  border-color: rgba(247, 244, 238, 0.44);
+  color: var(--text-on-dark);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.btn--outline-light:hover {
+  background-color: rgba(247, 244, 238, 0.14);
+  border-color: var(--text-on-dark);
+  color: var(--text-on-dark);
+}
+
+/* Coastal Olive / WhatsApp Direct */
+.btn--whatsapp {
+  background-color: var(--accent-olive);
+  border-color: var(--accent-olive);
+  color: var(--bg-plaster);
+}
+
+.btn--whatsapp:hover {
+  background-color: #46563A;
+  border-color: #46563A;
+  color: var(--bg-plaster);
+  transform: translateY(-1px);
+}
+
+/* Minimal Editorial Text Action */
+.btn--ghost {
+  padding-inline: 0.25rem;
+  min-height: 40px;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border-stone-strong);
+}
+
+.btn--ghost:hover {
+  border-bottom-color: var(--accent-terracotta);
+  color: var(--accent-terracotta);
+}
+
+/* Size Modifiers */
+.btn--sm {
+  min-height: 40px;
+  padding: 0.5rem 1.05rem;
+  font-size: var(--text-xs);
+}
+
+.btn--lg {
+  min-height: 54px;
+  padding: 0.85rem 1.9rem;
+  font-size: var(--text-sm);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   6. Understated Editorial Badges & Codes
+   -------------------------------------------------------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-stone);
+  background-color: var(--bg-plaster);
+  color: var(--ink-slate);
+}
+
+.badge--terracotta {
+  background-color: var(--accent-terracotta-soft);
+  border-color: rgba(184, 93, 59, 0.24);
+  color: #8D3E21;
+}
+
+.badge--teal {
+  background-color: var(--accent-teal-soft);
+  border-color: rgba(30, 95, 110, 0.22);
+  color: var(--accent-teal);
+}
+
+.badge--olive {
+  background-color: var(--accent-olive-soft);
+  border-color: rgba(86, 104, 72, 0.22);
+  color: var(--accent-olive);
+}
+
+.badge--light {
+  background-color: rgba(247, 244, 238, 0.1);
+  border-color: var(--border-light);
+  color: var(--text-on-dark);
+}
+
+.license-code {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-slate);
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--border-stone);
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-limestone);
+}
+
+/* --------------------------------------------------------------------------
+   7. Form Elements Base (Warm Plaster & Crisp Stone Borders)
+   -------------------------------------------------------------------------- */
+
+.field-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-slate);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="date"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.85rem;
+  background-color: var(--bg-plaster);
+  color: var(--ink-sea);
+  border: 1px solid var(--border-stone-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-transform: none;
+  transition: border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out),
+              background-color var(--dur-fast) var(--ease-out);
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.4rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M3 5.25L7 9.25L11 5.25' stroke='%2312263A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 14px 14px;
+}
+
+textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: rgba(18, 38, 58, 0.42);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-terracotta);
+  box-shadow: 0 0 0 3px rgba(184, 93, 59, 0.16);
+}
+
+/* --------------------------------------------------------------------------
+   8. Editorial Reveal Choreography & Reduced Motion
+   -------------------------------------------------------------------------- */
+
+html.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--dur-slow) var(--ease-out),
+              transform var(--dur-slow) var(--ease-out);
+  will-change: opacity, transform;
+}
+
+html.js-reveal .reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+.reveal-delay-4 { transition-delay: 320ms; }
+
+@media (max-width: 1024px) {
+  .section-head--split {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html.js-reveal .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

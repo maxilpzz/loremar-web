@@ -1,0 +1,33 @@
+{
+  "name": "Apartamentos Loremar — Portocolom, Mallorca",
+  "short_name": "Loremar",
+  "description": "Six renovated, family-run holiday apartments in Portocolom, Mallorca, just 50 metres from Cala Marçal beach. From €70/night.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F4EE",
+  "theme_color": "#12263A",
+  "lang": "en",
+  "categories": ["travel", "hospitality"],
+  "icons": [
+    {
+      "src": "img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "img/logo-loremar.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
